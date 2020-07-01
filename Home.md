@@ -1,5 +1,8 @@
 Welcome to the Robotron_2084 wiki!
 
+[link list](Link List)
+
+
 [isolated storage](https://docs.microsoft.com/en-us/dotnet/standard/io/how-to-read-and-write-to-files-in-isolated-storage)
 
 [unsafe pointers](https://ndportmann.com/system-runtime-compilerservices-unsafe/)
