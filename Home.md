@@ -1,3 +1,4 @@
 Welcome to the Robotron_2084 wiki!
 
 [Wikizero](https://www.wikizero.com/en/List_of_commercial_video_games_with_available_source_code)
+[HGR color](https://retrocomputing.stackexchange.com/questions/6271/what-determines-the-color-of-every-8th-pixel-on-the-apple-ii)
