@@ -1,5 +1,7 @@
 Welcome to the Robotron_2084 wiki!
 
+[isolated storage](https://docs.microsoft.com/en-us/dotnet/standard/io/how-to-read-and-write-to-files-in-isolated-storage)
+
 [unsafe pointers](https://ndportmann.com/system-runtime-compilerservices-unsafe/)
 
 [Wikizero](https://www.wikizero.com/en/List_of_commercial_video_games_with_available_source_code)
