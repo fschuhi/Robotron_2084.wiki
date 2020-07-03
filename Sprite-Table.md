@@ -1,13 +1,13 @@
-see [Robotron sprites.xlsb](https://github.com/fschuhi/Robotron_2084/blob/master/Docs/Robotron%20sprites.xlsb)
-
-You need to activate the VBA object model to use the functions and macros which come with the xlsb.
-
 The Apple II doesn't support hardware sprites. Furthermore, due to the peculiarities of how high-res graphics are mapped from memory to screen, it is not possible to just push a byte with pixels to memory and hope that it will show correctly. This pertains both to movements both in x and y direction, with different tricks to manage the complexity of the task.
 
 Terminology:
 * _sprite_ is a particular pixel pattern as seen by the player
 * _strobe_ is a shifted sprite, paying attention to the color-indicating high bit
 * _sprite table_ is a catalog containing the pointers to the strobes, one entry for each sprite
+
+see [Robotron sprites.xlsb](https://github.com/fschuhi/Robotron_2084/blob/master/Docs/Robotron%20sprites.xlsb)
+
+You need to activate the VBA object model to use the functions and macros which come with the xlsb.
 
 * _sprite table_ shows the memory layout of the catalog of the sprite entries, with each entry of #$10 bytes sizing the sprite (with in bytes, height in pixel lines) and pointing to 7 "strobes" of the sprite, which are the same pixels moved to the right.
 * _entries_ displays the same data in logical format. You can use Ctrl-S anywhere in the strobe[0-6] columns to show the pixel representations of the particular strobe.
