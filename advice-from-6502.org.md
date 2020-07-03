@@ -1,4 +1,4 @@
-[continue...](http://forum.6502.org/viewtopic.php?f=3&t=5517&start=30)
+[cont](http://forum.6502.org/viewtopic.php?f=3&t=5517&start=45)
 
 [Bid Ed](http://forum.6502.org/viewtopic.php?f=3&t=5517#p67235)
 
@@ -80,3 +80,52 @@ Discovering code vs data is actually quite a small part of the work, though it's
 [Big Ed](http://forum.6502.org/viewtopic.php?f=3&t=5517&start=15#p67386)
 
 The use of two tables for the high and low bytes of pointers (or other values) so the same index can be used for both bytes - that's a fairly common idiom, and not an obvious one.
+
+[sark02](http://forum.6502.org/viewtopic.php?f=3&t=5517&start=30#p67392)
+
+If anyone is interested in Williams Robotron and its object management, a chap called Scott Tunstall has done a very detailed disassembly of the code. Find it via Sean Riddle's (very interesting) website: https://seanriddle.com/robomame.asm
+
+[Chromatix](http://forum.6502.org/viewtopic.php?f=3&t=5517&start=30#p67396)
+
+* [Combination from Hackers](https://www.youtube.com/watch?v=2_7N8NsU4jQ)
+* multiplication $4c4f
+
+[Big Ed](http://forum.6502.org/viewtopic.php?f=3&t=5517&start=30#p67398)
+
+*  a tracing disassembler can only reach code which is executed, so we become interested in code coverage.
+* (takeaway from static vs execution tracing disassembler: start w/ static, set up guards for code and data in the second which generate hints for first)
+
+[fschuhi](http://forum.6502.org/viewtopic.php?f=3&t=5517&start=30#p67405)
+
+* [discussion of Leventhal](http://forum.6502.org/viewtopic.php?f=2&t=5415&p=65393&hilit=multiplication#p65389)
+* [faster lysator.se](https://www.lysator.liu.se/~nisse/misc/6502-mul.html)
+
+> Yes, that's a nicer looking algorithm. It saves a branch and increment by sucking the overflow carry bit back into the accumulator as soon as it's produced, which in turn is made possible by processing everything LSB first instead of MSB first. But it's still fundamentally performing an add of one operand for each set bit in the other operand, so is recognisable as a multiply on the same basis.
+
+[Big Ed](http://forum.6502.org/viewtopic.php?f=3&t=5517&start=30#p67406)
+
+> I haven't started w/ a repository of 6502 idioms and algorithms yet, maybe it's time to contemplate that.
+
+I can imagine that could be a very useful resource for future adventurers.
+
+[sark02](http://forum.6502.org/viewtopic.php?f=3&t=5517&start=30#p67423)
+
+* [Atari-Version](https://github.com/OpenSourcedGames/Atari-7800/tree/master/ROBOTRON)
+* I didn't find the multiply subroutine that Chromatix analyzed, so it was likely an independent implementation. Still, it's an excellent, documented, reference for a real 6502 implementation of the game.
+
+[White Flame](http://forum.6502.org/viewtopic.php?f=3&t=5517&start=30#p67511)
+
+* [WFDis video](https://vimeo.com/321905818), password: wfdis
+* prepending labels w/ S and L (why not J?)
+* break apart (w/ empty lines) chunks of code which looks&feels cohesive
+* stack is usually not used extensively in 6502
+* nest/indent loops
+![image](https://user-images.githubusercontent.com/47814647/86475680-6bf78c80-bd45-11ea-8269-85692f1f3a4b.png)
+* develop sense of where I am in the document
+* in a runtime capture, the disassembling may not go through all paths
+* (very fast insert/delete lines)
+* (free positioning of cursor in .dd)
+
+[GARTHWILSON](http://forum.6502.org/viewtopic.php?f=3&t=5517&start=30#p67533)
+
+* ["6502 STACKS: More than you thought"](http://wilsonminesco.com/stacks/index.html)
