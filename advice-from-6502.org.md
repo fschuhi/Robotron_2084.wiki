@@ -1,3 +1,5 @@
+[cont](http://forum.6502.org/viewtopic.php?f=3&t=5517&start=60)
+
 [Bid Ed](http://forum.6502.org/viewtopic.php?f=3&t=5517#p67235)
 
 * You've already met with the creative use of the stack: pushing and RTS is often used for a table-driven dispatch.
@@ -157,3 +159,8 @@ In prose, the lines on the page exist because a book is more manageable than a m
 [Big Ed](http://forum.6502.org/viewtopic.php?f=3&t=5517&start=45#p67598)
 
 (BTW I think perhaps the 'basic block' might be found in any code, which is to say straight-line sections in between entry points, branches, and returns. Backward branches are always good to see because they are often loops, and studying the setup and loop body can be quite illuminating.)
+
+[Big Ed](http://forum.6502.org/viewtopic.php?f=3&t=5517&start=45#p67628)
+
+* Might be worth pointing out that skilled 6502 programmers will often be able to make an always-branch by using higher-order understanding of the preceding code. For example, knowing that something is never zero, or never negative, or that carry will always (or will never) be set by some preceding operation.
+* It's probably clear to you by now, but one aspect of the 6502 flags is that they are not updated by all instructions. Therefore, a branch being taken or not taken can be a consequence of something which happened several instructions earlier, possibly prior to a branch or even a call. So, there are four bits of state, in effect, which kind of act like short-lived variables. The Z flag is relatively often affected, the V flag relatively rarely. When the flag is affected prior to an RTS and then affects control flow in the parent routine, it's being used as a return code - but that's just one example. If you ever see PHP and PLP then of course that makes the flag values persist for much longer - perhaps around a complex section of code, or even around some subroutine calls.
