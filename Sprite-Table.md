@@ -4,5 +4,5 @@ You need to activate the VBA object model to use the functions and macros which 
 
 * _sprite table_ shows the memory layout of the dictionary of the sprite table, with each entry of #$10 bytes sizing the sprite (with in bytes, height in pixel lines) and pointing to 7 "strobes" of the sprite, which are the same pixels moved to the right.
 * _entries_ displays the same data in logical format. You can use Ctrl-S anywhere in the strobe[0-6] columns to show the pixel representations of the particular strobe.
-* Where the _srite table_ and _entries_ are just the dictionary, _strobes_ actually shows the pixel-byte data itself, starting with the sprite index 0 down to index 65. Note that the memory layout (in column _strobeAddr_) is not consecutive.
+* Where the _sprite table_ and _entries_ are just the dictionary, _strobes_ actually shows the pixel-byte data itself, starting with the sprite index 0 down to index 65. Note that the memory layout (in column _strobeAddr_) is not consecutive.
 * _strobes (mem,dec)_ shows the layout of the pixel byte data in memory. Bytes in green are first bytes of strobe0, orange of strobe1, yellow the strobes 2-6. Cell comments explain which strobe it is.
