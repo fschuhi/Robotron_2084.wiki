@@ -11,3 +11,6 @@ For a summary of the sprites used see [Robotron sprites.xlsb](https://github.com
 * _entries_ displays the same data in logical format. You can use Ctrl-S anywhere in the strobe[0-6] columns to show the pixel representations of the particular strobe.
 * Where the _sprite table_ and _entries_ are just the dictionary, _strobes_ actually shows the pixel-byte data itself, starting with the sprite index 0 down to index 65. Note that the memory layout (in column _strobeAddr_) is not consecutive.
 * _strobes (mem,dec)_ shows the layout of the pixel byte data in memory. Bytes in green are first bytes of strobe0, orange of strobe1, yellow the strobes 2-6. Cell comments explain which strobe it is.
+
+![image](https://user-images.githubusercontent.com/47814647/86437417-d63c0d00-bd04-11ea-82f7-db552e7854b3.png)
+![image](https://user-images.githubusercontent.com/47814647/86437499-f4097200-bd04-11ea-9bcb-c7e46c9303ef.png)
