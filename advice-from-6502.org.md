@@ -1,5 +1,3 @@
-[cont](http://forum.6502.org/viewtopic.php?f=3&t=5517&start=45)
-
 [Bid Ed](http://forum.6502.org/viewtopic.php?f=3&t=5517#p67235)
 
 * You've already met with the creative use of the stack: pushing and RTS is often used for a table-driven dispatch.
@@ -129,3 +127,33 @@ I can imagine that could be a very useful resource for future adventurers.
 [GARTHWILSON](http://forum.6502.org/viewtopic.php?f=3&t=5517&start=30#p67533)
 
 * ["6502 STACKS: More than you thought"](http://wilsonminesco.com/stacks/index.html)
+
+[White Flame](http://forum.6502.org/viewtopic.php?f=3&t=5517&start=45#p67551)
+
+* When it comes to either pre-run snapshots (static analysis) or post-run snapshots (emulation), it's important to understand there is a flow of behavior beyond just the byte dump you happen to be seeing at one time. There might have been intermediate states in the memory footprint before/after, and that requires knowing what the code is actually doing, and why. Just looking at 1 state of memory might not reveal everything.
+* Old code written way back in the 1000s was often on platforms with only uppercase available, or only uppercase by default, so there was little choice, and it created an ad-hoc standard. For most actual modern-written code bases, I believe most of them use lowercase. However, when posting code snippets and stating things inline in text (like here talking about LDA label,Y), it visually helps to distinguish the code from normal labels & prose by using uppercase, as ye olde code did. Automated output sometimes keeps uppercase to distinguish it from human-written code.
+* In order to get any level of this type of work done, you need to be able to just look at a few instructions at a time to see what they do, independent of the code that surrounds it. Each piece performs some deterministic mechanical step, and doesn't necessarily require the full structure to understand. The small basic blocks that I split up in the video are only like 2-4 instructions long, and are pretty representative of what you need to determine the lowest granularity of documentable functionality. At that point, you should start looking at those small blocks as whole units that interact with each other, instead of always at the instruction level.
+* I so far find structural analysis to be a bit of a red herring with 8-bit code. There is no ABI or anything that code needs to follow, except maybe calls to ROM routines. The control flow especially in games is convoluted for speed, not clarity, and most code takes shortcuts to make it easier to write as well. Since there are so few registers, lots of transient state is passed around in memory, reusing memory locations for multiple purposes at multiple times. So it doesn't make a lot of sense to me to try to map all of this hand-wrangled bit banging into some clean single model of execution. But that also depends on what you mean by "structural analysis".
+
+I don't believe that the code/data separation is a significant portion of the work. Having static tracing or emulation traces really assists in those steps, though not without their faults (both can miss code areas, for instance), but it's relatively easy to deduce which portions of the data are code:
+* "Holes" of uncalled data surrounded by large code areas are often also code.
+* A9 is "LDA #xx" which very commonly starts code paths.
+* In my video example where one of the pointers went to an area with something like "00 00 10 20 30 ff ff ff" I assumed that it was not code, because it appears more structured like bitwise data.
+
+What I find the most useful by far is giving names to things, especially variables and subroutines. Even when they're just guesstimates, once you name something and look at its various uses you can piece together a picture of what it's for, in a somewhat bottom-up fashion, but you need to focus on things that will reveal the most. There's a few good starting points to look at that can anchor some of this understanding:
+* Accesses to well-known I/O addresses (keyboard/joystick inputs, video registers)
+* Accesses to screen memory
+* Functions that are called from many places (usually indicates main loop or small utility functions)
+* Writes to known system or software vectors (which will generally point to code)
+* Calls into ROM
+* Initialization code can reveal the overall memory layout
+
+These can help to name some of the primitives that the program is constructed from, which can start to make the overall structure more visible/readable.
+
+[GARTHWILSON)[http://forum.6502.org/viewtopic.php?f=3&t=5517&start=45#p67552)
+
+In prose, the lines on the page exist because a book is more manageable than a mile-long ribbon with a lump here and there for pictures. In programming however, the separation into lines becomes very significant for visual factoring, and having ascenders and descenders (as lower-case does) blurs those divisions. Similarly, numerals 0-9 are always "capitals." Do not mix lower-case a-f into them in hEx nUmBErS! Write for example $3EA9, not $3ea9. Here on the forum where the non-code sections are in proportional spacing, when someone writes for example 3fff, in whatever font is used here, it initially looks like 3111 to me because the f's are so narrow. (Actually now in the preview, they're showing up even narrower than 1's, which is backwards.) It's no harder to type capitals with the caps lock on. (I do take it off for comments.) If you feel like the computer is yelling at you, then turn the font size down. Easy enough. People who look through my code have said they like my style.
+
+[Big Ed](http://forum.6502.org/viewtopic.php?f=3&t=5517&start=45#p67598)
+
+(BTW I think perhaps the 'basic block' might be found in any code, which is to say straight-line sections in between entry points, branches, and returns. Backward branches are always good to see because they are often loops, and studying the setup and loop body can be quite illuminating.)
