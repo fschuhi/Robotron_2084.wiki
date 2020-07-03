@@ -7,7 +7,7 @@
 
 [Whartung](http://forum.6502.org/viewtopic.php?f=3&t=5517#p67245)
 
-* What are your overall goals from this project? What are you trying to learn, and what are you expecting this to teach you?
+What are your overall goals from this project? What are you trying to learn, and what are you expecting this to teach you?
 
 [Big Ed](http://forum.6502.org/viewtopic.php?f=3&t=5517#p67247)
 
