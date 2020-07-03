@@ -1,4 +1,4 @@
-[continue...](forum.6502.org viewtopic.php?f=3&t=5517&start=30)
+[continue...](http://forum.6502.org/viewtopic.php?f=3&t=5517&start=30)
 
 [Bid Ed](http://forum.6502.org/viewtopic.php?f=3&t=5517#p67235)
 
