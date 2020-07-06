@@ -1,4 +1,4 @@
-[cont](http://forum.6502.org/viewtopic.php?f=3&t=5517&start=60)
+[cont](http://forum.6502.org/viewtopic.php?f=3&t=5517&start=75)
 
 [Bid Ed](http://forum.6502.org/viewtopic.php?f=3&t=5517#p67235)
 
@@ -156,11 +156,31 @@ These can help to name some of the primitives that the program is constructed fr
 
 In prose, the lines on the page exist because a book is more manageable than a mile-long ribbon with a lump here and there for pictures. In programming however, the separation into lines becomes very significant for visual factoring, and having ascenders and descenders (as lower-case does) blurs those divisions. Similarly, numerals 0-9 are always "capitals." Do not mix lower-case a-f into them in hEx nUmBErS! Write for example $3EA9, not $3ea9. Here on the forum where the non-code sections are in proportional spacing, when someone writes for example 3fff, in whatever font is used here, it initially looks like 3111 to me because the f's are so narrow. (Actually now in the preview, they're showing up even narrower than 1's, which is backwards.) It's no harder to type capitals with the caps lock on. (I do take it off for comments.) If you feel like the computer is yelling at you, then turn the font size down. Easy enough. People who look through my code have said they like my style.
 
-[Big Ed](http://forum.6502.org/viewtopic.php?f=3&t=5517&start=45#p67598)
+[BigEd](http://forum.6502.org/viewtopic.php?f=3&t=5517&start=45#p67598)
 
 (BTW I think perhaps the 'basic block' might be found in any code, which is to say straight-line sections in between entry points, branches, and returns. Backward branches are always good to see because they are often loops, and studying the setup and loop body can be quite illuminating.)
 
-[Big Ed](http://forum.6502.org/viewtopic.php?f=3&t=5517&start=45#p67628)
+[BigEd](http://forum.6502.org/viewtopic.php?f=3&t=5517&start=45#p67628)
 
 * Might be worth pointing out that skilled 6502 programmers will often be able to make an always-branch by using higher-order understanding of the preceding code. For example, knowing that something is never zero, or never negative, or that carry will always (or will never) be set by some preceding operation.
 * It's probably clear to you by now, but one aspect of the 6502 flags is that they are not updated by all instructions. Therefore, a branch being taken or not taken can be a consequence of something which happened several instructions earlier, possibly prior to a branch or even a call. So, there are four bits of state, in effect, which kind of act like short-lived variables. The Z flag is relatively often affected, the V flag relatively rarely. When the flag is affected prior to an RTS and then affects control flow in the parent routine, it's being used as a return code - but that's just one example. If you ever see PHP and PLP then of course that makes the flag values persist for much longer - perhaps around a complex section of code, or even around some subroutine calls.
+
+[BigEd](http://forum.6502.org/viewtopic.php?f=3&t=5517&start=60#p67673)
+
+It might be interesting to note that the usual unsophisticated approach is to run the disassembler over everything, and then to examine the failures, which might be code blocks or misaligned disassembly, and only eventually to distinguish any code which might be unreachable. (I would think unreachable code would be rather unlikely, and data which successfully disassembles also unlikely. But both could happen, especially on a fine-grained view.)
+
+[Chromatix](http://forum.6502.org/viewtopic.php?f=3&t=5517&start=60#p67826)
+
+Now might be a good time to mention another idiom, not restricted to the 6502: a subroutine may be entered using JMP instead of using JSR immediately followed by RTS. This is known as a tail-call optimisation. On the 6502 it saves 1 byte and 6 cycles.
+
+[GARTHWILSON](http://forum.6502.org/viewtopic.php?f=3&t=5517&start=60#p67828)
+
+actually 9 cycles, since JMP is 3 cycles shorter than JSR (3 versus 6), and the saved RTS is another 6.
+
+[BigEd](http://forum.6502.org/viewtopic.php?f=3&t=5517&start=60#p67837)
+
+* a routine can fall through into the routine that it would have tail-called, if it is positioned right afterwards. Just the same, but without the JMP.
+* a routine which needs to be run twice, such as a nibble-processing routine, can be called immediately before falling through:
+* and even again for something to be done four times (and I do believe I've seen this done, perhaps to deal with 4 bytes of a 32-bit value)
+
+
