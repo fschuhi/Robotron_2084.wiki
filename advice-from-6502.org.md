@@ -183,4 +183,6 @@ actually 9 cycles, since JMP is 3 cycles shorter than JSR (3 versus 6), and the 
 * a routine which needs to be run twice, such as a nibble-processing routine, can be called immediately before falling through:
 * and even again for something to be done four times (and I do believe I've seen this done, perhaps to deal with 4 bytes of a 32-bit value)
 
+[cjs](http://forum.6502.org/viewtopic.php?f=3&t=5517&start=90#p71028)
 
+That increment of the high byte is vital, and nothing to do with the length of the stash. If the stash crosses a page boundry, even if it's only two bytes long, the low byte will wrap around to 0 and, if the high byte is not incremented when that happens, you'll end up reading from an address 256 bytes less than the one you should be reading from. (And what you see above is of course the common idiom for 16-bit increments.)
